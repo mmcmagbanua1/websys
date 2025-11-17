@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehome Your Pet - Fur Ever Home</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <style>
+    body { background-color: #f5fafd; font-family: 'Inter', sans-serif; }
+    .rehome-form-step { display: none; }
+    .rehome-form-step.active { display: block; }
+    .progress-bar { height: 6px; background-color: #e5e7eb; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background-color: #1d4ed8; transition: width 0.3s ease; }
+  </style>
+</head>
+<body class="font-sans bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i data-feather="github" class="text-indigo-600"></i>
+        <a href="index.html" class="text-2xl font-bold text-indigo-600">Fur Ever Home</a>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="Fur ever Home.html" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+        <a href="adopt.html" class="text-gray-700 hover:text-indigo-600 font-medium">Adopt</a>
+        <a href="Kapon.php" class="text-gray-700 hover:text-indigo-600 font-medium">Kapon</a>
+        <a href="rehome.html" class="text-indigo-600 font-medium">Rehome</a>
+        <a href="donate.html" class="text-gray-700 hover:text-indigo-600 font-medium">Donate</a>
+        <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium">About</a>
+    
+      <button class="md:hidden focus:outline-none" id="menu-toggle">
+        <i data-feather="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="bg-pink-600 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Rehome Your Pet</h1>
+      <p class="text-xl mb-8">We'll help find your pet a loving new home</p>
+    </div>
+  </section>
+
+  <!-- Rehome Form -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+
+          <!-- Progress -->
+          <div class="mb-8">
+            <div class="progress-bar mb-4">
+              <div class="progress-fill w-1/4"></div>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>Pet Information</span>
+              <span>Owner Details</span>
+              <span>Reason</span>
+              <span>Submit</span>
+            </div>
+          </div>
+
+          <form id="rehomeForm" action="https://script.google.com/macros/s/AKfycbwT1GLGXnkCl52JBKw5leETYuV4Mfa7gB_rT5zMA16aIVdCpA3bmwxVBZS4wBA_-QAm/exec" method="POST">
+            <!-- Step 1 -->
+            <div class="rehome-form-step active" data-step="1">
+              <h3 class="text-2xl font-bold mb-6">Pet Information</h3>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Pet Name</label>
+                  <input type="text" name="petName" id="petName" class="w-full border rounded-lg p-2" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Age</label>
+                  <input type="text" name="age" id="age" class="w-full border rounded-lg p-2" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Type</label>
+                  <select name="type" id="type" class="w-full border rounded-lg p-2">
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Breed</label>
+                  <input type="text" name="breed" id="breed" class="w-full border rounded-lg p-2">
+                </div>
+              </div>
+              <button type="button" class="mt-6 bg-indigo-600 text-white px-6 py-2 rounded-lg next-step">Next</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rehome-form-step" data-step="2">
+              <h3 class="text-2xl font-bold mb-6">Owner Details</h3>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Your Name</label>
+                  <input type="text" name="ownerName" id="ownerName" class="w-full border rounded-lg p-2" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Phone</label>
+                  <input type="tel" name="ownerTel" id="ownerTel" class="w-full border rounded-lg p-2" required>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-medium mb-2">Email</label>
+                  <input type="email" name="ownerEmail" id="ownerEmail" class="w-full border rounded-lg p-2" required>
+                </div>
+              </div>
+              <div class="mt-6 flex justify-between">
+                <button type="button" class="bg-gray-400 text-white px-6 py-2 rounded-lg prev-step">Back</button>
+                <button type="button" class="bg-indigo-600 text-white px-6 py-2 rounded-lg next-step">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rehome-form-step" data-step="3">
+              <h3 class="text-2xl font-bold mb-6">Rehoming Reason</h3>
+              <div>
+                <label class="block text-sm font-medium mb-2">Why are you rehoming your pet?</label>
+                <textarea class="w-full border rounded-lg p-2" name="reason" id="reason" rows="4" required></textarea>
+              </div>
+              <div class="mt-6 flex justify-between">
+                <button type="button" class="bg-gray-400 text-white px-6 py-2 rounded-lg prev-step">Back</button>
+                <button type="button" class="bg-indigo-600 text-white px-6 py-2 rounded-lg next-step">Next</button>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="rehome-form-step" data-step="4">
+              <h3 class="text-2xl font-bold mb-6">Review & Submit</h3>
+              <p class="text-gray-600 mb-4">Please confirm your details before submitting.</p>
+              <button type="button" class="bg-gray-400 text-white px-6 py-2 rounded-lg prev-step">Back</button>
+              <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg">Submit</button>
+            </div>
+          </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    feather.replace();
+    AOS.init();
+
+    const steps = document.querySelectorAll(".rehome-form-step");
+    const nextBtns = document.querySelectorAll(".next-step");
+    const prevBtns = document.querySelectorAll(".prev-step");
+    const progressFill = document.querySelector(".progress-fill");
+    const form = document.getElementById("rehomeForm");
+    const successMessage = document.getElementById("success-message");
+    let currentStep = 1;
+    
+    document.getElementById('rehomeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const response = await fetch('https://script.google.com/macros/s/AKfycbwT1GLGXnkCl52JBKw5leETYuV4Mfa7gB_rT5zMA16aIVdCpA3bmwxVBZS4wBA_-QAm/exec', {
+      method: 'POST',
+      body: formData
+    });
+    if (response.ok) {
+      alert('Form submitted successfully!');
+      window.location.reload();
+    } else {
+      alert('Submission failed. Please try again.');
+    }
+  });
+    function showStep(step) {
+      steps.forEach(s => s.classList.remove("active"));
+      document.querySelector(`.rehome-form-step[data-step="${step}"]`).classList.add("active");
+      progressFill.style.width = (step / steps.length) * 100 + "%";
+    }
+
+    nextBtns.forEach(btn => btn.addEventListener("click", () => {
+      if (currentStep < steps.length) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }));
+
+    prevBtns.forEach(btn => btn.addEventListener("click", () => {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }));
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      form.style.display = "none";
+      successMessage.classList.remove("hidden");
+    });
+    showStep(currentStep);
+
+  </script>
+</body>
+</html>

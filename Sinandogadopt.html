@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinandogmeng - Fur Ever Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow p-4">
+    <div class="container mx-auto flex justify-between">
+      <a href="adopt.html" class="text-indigo-600 font-semibold hover:underline">← Back to Adoption</a>
+      <a href="index.html" class="text-gray-600 hover:text-indigo-600">Home</a>
+    </div>
+  </nav>
+
+  <!-- Pet Profile -->
+  <section class="container mx-auto px-4 py-12">
+    <div class="bg-white shadow-lg rounded-2xl overflow-hidden md:flex">
+      <div class="md:w-1/2">
+        <img src="sinandog.webp" alt="Sinandogmeng" class="w-full h-full object-cover">
+      </div>
+      <div class="p-8 md:w-1/2">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Sinandogmeng</h1>
+        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Dog</span>
+        <p class="mt-4 text-gray-600">🐾 2 years old • Male</p>
+        <p class="mt-2 text-gray-600">Playful and energetic, perfect for active families. Loves outdoor walks and fetch games.</p>
+
+        <!-- Personality -->
+        <div class="mt-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-2">Personality</h2>
+          <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <li>Loyal and protective</li>
+            <li>Good with kids</li>
+            <li>Enjoys training</li>
+          </ul>
+        </div>
+
+        <!-- Health -->
+        <div class="mt-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-2">Health</h2>
+          <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <li>Vaccinated</li>
+            <li>Neutered</li>
+            <li>Healthy weight</li>
+          </ul>
+        </div>
+
+        <!-- Adopt Button -->
+        <div class="mt-8">
+          <button onclick="openModal('Sinandogmeng')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg shadow-md">
+            Adopt Sinandogmeng
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoption Modal -->
+  <div id="adoptModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+    <div class="bg-white p-6 rounded-lg w-96 relative">
+      <span onclick="closeModal()" class="absolute top-2 right-3 text-xl cursor-pointer">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">Adoption Inquiry</h2>
+      <p id="petNameText" class="mb-4"></p>
+      <form id="adoptionForm">
+        <input type="text" id="userName" placeholder="Your Name" required class="w-full mb-3 p-2 border rounded">
+        <input type="email" id="userEmail" placeholder="Your Email" required class="w-full mb-3 p-2 border rounded">
+        <textarea id="userReason" rows="3" placeholder="Why do you want to adopt?" required class="w-full mb-3 p-2 border rounded"></textarea>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script for Modal -->
+  <script>
+    function openModal(petName) {
+    document.getElementById("adoptModal").classList.remove("hidden");
+    document.getElementById("petNameText").innerText = "You are inquiring about " + petName + " 🐾";
+    document.getElementById("adoptionForm").setAttribute("data-pet", petName);
+  }
+
+  function closeModal() {
+    document.getElementById("adoptModal").classList.add("hidden");
+  }
+
+  document.getElementById("adoptionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const petName = e.target.getAttribute("data-pet");
+    const name = document.getElementById("userName").value;
+    const email = document.getElementById("userEmail").value;
+    const reason = document.getElementById("userReason").value;
+    
+    const scriptURL = "https://script.google.com/macros/s/AKfycbz-hHhy8pNyBkqlnYquCk4UvO3v99djrB6tta4mE0wdllHytql4u8JxfRVP-kDPFB-R/exec"; // Replace with your Google Apps Script URL
+
+    fetch(scriptURL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ petName, name, email, reason }),
+      headers: { "Content-Type": "application/json" }
+    }).then(() => {
+      alert("Your adoption inquiry has been sent!");
+      closeModal();
+    }).catch((error) => {
+      alert("Error sending inquiry: " + error);
+    });
+  });
+  </script>
+
+</body>
+</html>
